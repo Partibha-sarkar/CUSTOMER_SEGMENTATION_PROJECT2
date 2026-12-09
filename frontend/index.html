@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Category Prediction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background:
+                radial-gradient(circle at top left, #b9a5ff, transparent 35%),
+                radial-gradient(circle at bottom right, #ffb6d9, transparent 35%),
+                linear-gradient(135deg, #17133d, #30246d, #4b267d);
+            min-height: 100vh;
+            padding: 35px 15px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .header h1 {
+            font-size: clamp(27px, 5vw, 45px);
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff, #f8b9ff, #a8d8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #ded8ff;
+            font-size: 14px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 22px;
+            padding: 25px;
+            color: #29264b;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #716b91;
+        }
+
+        .progress {
+            height: 8px;
+            background: #eeeaff;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #7856ff, #ec65c9, #ff9c87);
+            transition: width 0.3s;
+        }
+
+        fieldset {
+            border: none;
+            margin-bottom: 28px;
+        }
+
+        legend {
+            width: 100%;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #6844d9;
+            border-bottom: 2px solid #eeeaff;
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #55516e;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            height: 45px;
+            padding: 0 12px;
+            border: 1px solid #ded9f5;
+            border-radius: 10px;
+            background: #faf9ff;
+            font-family: inherit;
+            font-size: 13px;
+            color: #302b52;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #875aff;
+            box-shadow: 0 0 0 4px rgba(135, 90, 255, 0.12);
+            background: white;
+        }
+
+        input::placeholder {
+            color: #aaa5bf;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            min-height: 47px;
+            padding: 0 20px;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .primary {
+            flex: 1;
+            color: white;
+            background: linear-gradient(110deg, #7250f5, #b34de5, #e75ab4);
+            box-shadow: 0 8px 20px rgba(153, 75, 220, 0.3);
+        }
+
+        .primary:hover {
+            box-shadow: 0 12px 25px rgba(153, 75, 220, 0.4);
+        }
+
+        .secondary {
+            color: #6947c9;
+            background: #f0ebff;
+            border: 1px solid #e0d7ff;
+        }
+
+        .result-panel {
+            position: sticky;
+            top: 20px;
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .result-panel h2 {
+            font-size: 20px;
+            color: #6744d5;
+            margin-bottom: 8px;
+        }
+
+        .result-panel p {
+            font-size: 12px;
+            color: #88819f;
+            margin-bottom: 22px;
+        }
+
+        .result-box {
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #f1edff, #fcecff);
+            border: 1px dashed #c8b8ff;
+            overflow-wrap: anywhere;
+        }
+
+        .result-box strong {
+            font-size: 23px;
+            color: #6844d9;
+            margin: 8px 0;
+        }
+
+        .result-box small {
+            color: #88819f;
+            font-size: 11px;
+        }
+
+        .result-box.ready {
+            background: linear-gradient(135deg, #e1fff4, #e6edff);
+            border: 1px solid #8cdec0;
+        }
+
+        .result-box.error {
+            background: #fff0f0;
+            border: 1px solid #ffaaaa;
+        }
+
+        .result-box.error strong,
+        .result-box.error small {
+            color: #d12d45;
+        }
+
+        .notice {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f5f2ff;
+            font-size: 11px;
+            color: #77708f;
+            text-align: left;
+        }
+
+        .notice strong {
+            color: #6844d9;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #d7ccff;
+            font-size: 11px;
+        }
+
+        @media (max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .result-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .fields {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .fields {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <header class="header">
+        <div class="logo">✨ MACHINE LEARNING PROJECT</div>
+
+        <h1>CUSTOMER CATEGORY PREDICTION</h1>
+
+        <p>Intelligent Customer Segmentation Using Machine Learning</p>
+    </header>
+
+    <div class="layout">
+        <form class="card" id="predict-form">
+            <div class="progress-info">
+                <span>Complete Customer Information</span>
+                <span id="progress-label">0 of 21</span>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <fieldset>
+                <legend>👤 01. Customer Profile</legend>
+
+                <div class="fields">
+                    <div class="field">
+                        <label>Age</label>
+                        <input name="Age" type="number" min="0" max="120"
+                               placeholder="e.g. 42" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Education</label>
+                        <select name="Education" required>
+                            <option value="">Choose level</option>
+                            <option value="0">Basic</option>
+                            <option value="1">2nd Cycle</option>
+                            <option value="2">Graduation</option>
+                            <option value="3">Master</option>
+                            <option value="4">PhD</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Marital Status</label>
+                        <select name="Marital_Status" required>
+                            <option value="">Choose status</option>
+                            <option value="0">Not partnered</option>
+                            <option value="1">Partnered</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Parental Status</label>
+                        <select name="Parental_Status" required>
+                            <option value="">Choose status</option>
+                            <option value="0">No children</option>
+                            <option value="1">Has children</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Children at Home</label>
+                        <input name="Child_Number" type="number" min="0"
+                               placeholder="e.g. 1" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Annual Income</label>
+                        <input name="Income" type="number" min="0" step="any"
+                               placeholder="e.g. 50000" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Days_As_Customer</label>
+                        <input name="Days_As_Customer" type="number" min="0"
+                               placeholder="e.g. 1200" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Days Since Last Purchase</label>
+                        <input name="Recency" type="number" min="0"
+                               placeholder="e.g. 10" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>💰 02. Customer Spending</legend>
+
+                <div class="fields">
+                    <div class="field">
+                        <label>Total Spent</label>
+                        <input name="Total_Spent" type="number" min="0" step="any"
+                               placeholder="e.g. 1200" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Wines</label>
+                        <input name="Wines" type="number" min="0"
+                               placeholder="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Fruits</label>
+                        <input name="Fruits" type="number" min="0"
+                               placeholder="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Meat</label>
+                        <input name="Meat" type="number" min="0"
+                               placeholder="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Fish</label>
+                        <input name="Fish" type="number" min="0" step="any"
+                               placeholder="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Sweets</label>
+                        <input name="Sweets" type="number" min="0"
+                               placeholder="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Gold Products</label>
+                        <input name="Gold" type="number" min="0" step="any"
+                               placeholder="0" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>🛒 03. Purchase &amp; Customer Engagement</legend>
+
+                <div class="fields">
+                    <div class="field">
+                        <label>Web Purchases</label>
+                        <input name="Web" type="number" min="0"
+                               placeholder="e.g. 4" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Catalog Purchases</label>
+                        <input name="Catalog" type="number" min="0"
+                               placeholder="e.g. 2" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Store Purchases</label>
+                        <input name="Store" type="number" min="0"
+                               placeholder="e.g. 6" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Discount Purchases</label>
+                        <input name="Discount_Purchases" type="number" min="0"
+                               placeholder="e.g. 1" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Campaigns Accepted</label>
+                        <input name="Total_Promo" type="number" min="0"
+                               placeholder="0-5" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Web Visits This Month</label>
+                        <input name="NumWebVisitsMonth" type="number" min="0"
+                               placeholder="e.g. 5" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="actions">
+                <button class="primary" id="submit-button" type="submit">
+                    ✨ Predict Customer Category
+                </button>
+
+                <button class="secondary" id="sample-button" type="button">
+                    Load Sample
+                </button>
+
+                <button class="secondary" type="reset">
+                    Clear Form
+                </button>
+            </div>
+        </form>
+
+        <aside class="card result-panel">
+            <div class="result-icon">🎯</div>
+
+            <h2>Prediction Result</h2>
+
+            <p>Your machine learning prediction will appear here.</p>
+
+            <div class="result-box" id="result-box">
+                <span style="font-size:35px;">✨</span>
+
+                <strong id="result-title">Ready to Predict</strong>
+
+                <small id="result-detail">
+                    Enter customer details and click predict.
+                </small>
+            </div>
+
+            <div class="notice">
+                <strong>💡 About Prediction</strong>
+                <br><br>
+                The machine learning model analyzes customer information
+                and assigns a category or cluster according to its learned
+                patterns.
+            </div>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        CUSTOMER CATEGORY PREDICTION
+        <br>
+        Powered by Machine Learning &amp; Python
+    </footer>
+</div>
+
+<script>
+    const form = document.getElementById("predict-form");
+
+    const controls = [
+        ...form.querySelectorAll("input[required], select[required]")
+    ];
+
+    const progressLabel = document.getElementById("progress-label");
+    const progressBar = document.getElementById("progress-bar");
+    const resultBox = document.getElementById("result-box");
+    const resultTitle = document.getElementById("result-title");
+    const resultDetail = document.getElementById("result-detail");
+    const submitButton = document.getElementById("submit-button");
+
+    function updateProgress() {
+        const completed = controls.filter(
+            (field) => field.value !== ""
+        ).length;
+
+        progressLabel.textContent = `${completed} of ${controls.length}`;
+        progressBar.style.width =
+            `${(completed / controls.length) * 100}%`;
+    }
+
+    function showResult(title, detail, state = "") {
+        resultBox.className = `result-box ${state}`;
+        resultTitle.textContent = title;
+        resultDetail.textContent = detail;
+    }
+
+    controls.forEach((field) => {
+        field.addEventListener("input", updateProgress);
+        field.addEventListener("change", updateProgress);
+    });
+
+    document.getElementById("sample-button").addEventListener("click", () => {
+        const sample = {
+            Age: 42,
+            Education: 2,
+            Marital_Status: 1,
+            Parental_Status: 1,
+            Child_Number: 1,
+            Income: 50000,
+            Total_Spent: 1200,
+            Days_As_Customer: 1200,
+            Recency: 10,
+            Wines: 300,
+            Fruits: 20,
+            Meat: 150,
+            Fish: 30,
+            Sweets: 25,
+            Gold: 40,
+            Web: 4,
+            Catalog: 2,
+            Store: 6,
+            Discount_Purchases: 1,
+            Total_Promo: 1,
+            NumWebVisitsMonth: 5
+        };
+
+        for (const field of controls) {
+            field.value = sample[field.name];
+        }
+
+        updateProgress();
+        showResult(
+            "Ready to Predict",
+            "Sample customer information loaded successfully."
+        );
+    });
+
+    form.addEventListener("reset", () => {
+        setTimeout(() => {
+            updateProgress();
+            showResult(
+                "Ready to Predict",
+                "Enter customer details and click predict."
+            );
+        }, 0);
+    });
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const formData = new FormData(form);
+
+        const expectedFields = [
+            "Age", "Education", "Marital_Status", "Parental_Status",
+            "Child_Number", "Income", "Days_As_Customer", "Recency",
+            "Total_Spent", "Wines", "Fruits", "Meat", "Fish", "Sweets",
+            "Gold", "Web", "Catalog", "Store", "Discount_Purchases",
+            "Total_Promo", "NumWebVisitsMonth"
+        ];
+
+        const missingFields = expectedFields.filter(
+            (key) => !formData.has(key) || String(formData.get(key)).trim() === ""
+        );
+
+        if (missingFields.length > 0) {
+            showResult(
+                "Prediction Failed",
+                `Form is missing: ${missingFields.join(", ")}`,
+                "error"
+            );
+            return;
+        }
+
+        const payload = Object.fromEntries(
+            expectedFields.map(
+                (key) => [key, Number(formData.get(key))]
+            )
+        );
+
+        if (expectedFields.some((key) => !Number.isFinite(payload[key]))) {
+            showResult(
+                "Prediction Failed",
+                "Enter a valid number for every field.",
+                "error"
+            );
+            return;
+        }
+
+        console.log("SENDING PAYLOAD:", payload);
+
+        submitButton.disabled = true;
+        submitButton.textContent = "⏳ Predicting...";
+
+        showResult(
+            "Processing...",
+            "Analyzing customer information using machine learning."
+        );
+
+        try {
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const body = await response.json();
+
+            if (!response.ok) {
+                console.error("API ERROR DETAILS:", body.detail);
+                console.error("SENT PAYLOAD:", payload);
+                throw new Error(JSON.stringify(body.detail, null, 2));
+            }
+
+            if (!Number.isInteger(body.cluster)) {
+                throw new Error(
+                    "API response does not contain a valid cluster."
+                );
+            }
+
+            showResult(
+                `Cluster ${body.cluster} : ${body.category}`,
+                body.message,
+                "ready"
+            );
+        } catch (error) {
+            showResult("Prediction Failed", error.message, "error");
+            console.error("Prediction error:", error);
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "✨ Predict Customer Category";
+        }
+    });
+
+    updateProgress();
+</script>
+</body>
+</html>

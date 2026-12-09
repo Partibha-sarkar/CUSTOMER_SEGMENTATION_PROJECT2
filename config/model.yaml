@@ -1,0 +1,7 @@
+train_model:
+  LogisticRegression:
+    C: 100
+    class_weight: balanced
+    max_iter: 2000
+    random_state: 42
+    solver: lbfgs

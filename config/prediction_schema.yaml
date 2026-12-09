@@ -1,0 +1,29 @@
+columns:
+
+  Age: int
+  Education: int
+  Parental_Status: int
+  Child_Number: int
+
+  Income: float
+  Days_As_Customer: int
+  Recency: int
+
+  Web: int
+  Catalog: int
+  Store: int
+
+  Discount_Purchases: int
+  Total_Promo: int
+  NumWebVisitsMonth: int
+
+  Marital_Status: int
+
+  Wines: int
+  Fruits: int
+  Meat: int
+  Fish: float
+  Sweets: int
+  Gold: float
+
+  Total_Spent: float
