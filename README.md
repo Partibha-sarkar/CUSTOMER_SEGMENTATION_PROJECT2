@@ -42,19 +42,19 @@ The complete solution covers the entire Machine Learning lifecycle, starting fro
 ### 🏠 Application Homepage
 
 <p align="center">
-  <img src="./images/homepage.png" width="90%" alt="Application Homepage">
+  <img src="./images/homepage.png" width="30%" alt="Application Homepage">
 </p>
 
 ### 📝 Customer Input Interface
 
 <p align="center">
-  <img src="./images/prediction.png" width="90%" alt="Customer Input Form">
+  <img src="./images/prediction.png" width="30%" alt="Customer Input Form">
 </p>
 
 ### 🎯 Customer Segmentation Results
 
 <p align="center">
-  <img src="./images/result.png" width="90%" alt="Prediction Results">
+  <img src="./images/result.png" width="30%" alt="Prediction Results">
 </p>
 
 ----
