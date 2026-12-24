@@ -21,20 +21,13 @@ class DataIngestion:
         self.utils = MainUtils()
     
     def split_data_as_train_test(self,dataframe: DataFrame) -> Tuple[DataFrame, DataFrame]:
-        """
-        Method Name :   split_data_as_train_test
-        Description :   This method splits the dataframe into train set and test set 
-        Output      :   Folder is created in s3 bucket
-        On Failure  :   Write an exception log and then raise an exception
-        Revisions   :   moved setup to cloud
-        """
+    
         logging.info("Entered split_data_as_train_test method of Data_Ingestion class")
 
         try:
             train_set, test_set = train_test_split(dataframe, test_size=0.2 , random_state=42)
 
             logging.info("Performed train test split on the dataframe")
-
             logging.info("Exited split_data_as_train_test method of Data_Ingestion class")
             
             ingested_data_dir = self.data_ingestion_config.ingested_data_dir

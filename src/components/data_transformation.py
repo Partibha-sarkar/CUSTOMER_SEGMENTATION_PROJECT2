@@ -105,11 +105,11 @@ class DataTransformation:
             logging.info("Preprocessor saved successfully")
             return train_df, test_df
 
-        except Exception as e: raise CustomerException(e, sys) from e
+        except Exception as e: raise CustomException(e, sys) from e
 
     def initiate_data_transformation(self):
         try:
-            if not self.data_validation_artifact.validation_status: raise CustomerException("Data Validation Failed.")
+            if not self.data_validation_artifact.validation_status: raise CustomException("Data Validation Failed.")
 
             train_set = self.read_data(self.data_ingestion_artifact.trained_file_path)
             test_set = self.read_data(self.data_ingestion_artifact.test_file_path)
