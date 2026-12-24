@@ -39,29 +39,25 @@ The complete solution covers the entire Machine Learning lifecycle, starting fro
 
 ## 🖥️ Project Demo
 
-### Application Preview
-
-<!-- Add your application screenshot here -->
+### 🏠 Application Homepage
 
 <p align="center">
-  <img src="images/homepage.png" width="850" alt="Customer Segmentation Application"/>
+  <img src="./images/homepage.png" width="90%" alt="Application Homepage">
 </p>
 
-### Prediction Interface
+### 📝 Customer Input Interface
 
 <p align="center">
-  <img src="images/prediction.png" width="850" alt="Customer Segmentation Prediction"/>
+  <img src="./images/prediction.png" width="90%" alt="Customer Input Form">
 </p>
 
-### Prediction Results
+### 🎯 Customer Segmentation Results
 
 <p align="center">
-  <img src="images/results.png" width="850" alt="Customer Segmentation Results"/>
+  <img src="./images/result.png" width="90%" alt="Prediction Results">
 </p>
 
-> Note: Upload your actual application screenshots into an `images` folder in your GitHub repository and use the same filenames.
-
----
+----
 
 ## ⚙️ Complete Project Workflow
 
@@ -203,12 +199,6 @@ The analysis includes:
 - Matplotlib
 - Seaborn
 - Pandas
-
-<!-- Add EDA screenshots here -->
-
-<p align="center">
-  <img src="images/eda.png" width="850" alt="Exploratory Data Analysis"/>
-</p>
 
 ---
 
